@@ -31,7 +31,7 @@ class HomeController extends Controller
             foreach (json_decode($content1) as $row) {
                 $listMenu[] = $row->menu;
             }
-
+            
             $resultHarga = $this->totalPerbulan($listMenu, $harga);
 
             $totals = [];
@@ -87,7 +87,7 @@ class HomeController extends Controller
                     if (!isset($totalPerBulan[$item->menu][$bulan])) {
                         $totalPerBulan[$item->menu][$bulan] = 0;
                     }
-                    // // Tambahkan total pembelian ke array berdasarkan bulan
+                    // Tambahkan total pembelian ke array berdasarkan bulan
                     $totalPerBulan[$item->menu][$bulan] += $item->total;
                 }
             } else {

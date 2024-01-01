@@ -85,7 +85,6 @@
                                             {{ format_uang($row2) }}
                                             @endif
                                         </td>
-
                                 <?php endforeach;
                                 endif; ?>
                                 @endif
@@ -102,10 +101,14 @@
                                 $totalVertikal += $t;
                             ?>
                                 <td style="text-align: right;">
+                                    @if($t)
                                     <b>{{ format_uang($t) }}</b>
+                                    @endif
                                 </td>
                             <?php endforeach; ?>
-                            <td style="text-align: right;"><b>{{ format_uang($totalVertikal) }}</b></td>
+                            <td style="text-align: right;"><b>
+                                {{ format_uang($totalVertikal) }}
+                            </b></td>
                         </tr>
                     </tbody>
                 </table>
