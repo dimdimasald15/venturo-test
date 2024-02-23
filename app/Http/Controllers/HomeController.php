@@ -20,7 +20,6 @@ class HomeController extends Controller
             $content1 = (string) $res1->getBody();
 
             $url2 = "http://tes-web.landa.id/intermediate/transaksi?tahun=" . $tahun;
-            // $url2 = "http://tes-web.landa.id/intermediate/transaksi?tahun=2021";
             $res2 = $client->get($url2);
             $content2 = (string) $res2->getBody();
 
@@ -51,10 +50,11 @@ class HomeController extends Controller
 
             $data = [
                 "menu" => $menu,
-                "harga" => $resultHarga,
+                "transaksi" => $resultHarga,
                 "bulan" => $bulan,
                 "totals" => $totals,
                 "tahun" => $tahun,
+                "title" => "HomeController"
             ];
         }
 
@@ -73,7 +73,6 @@ class HomeController extends Controller
             // Tambahkan objek ke array kategori
             $arr[$kategori][] = $item;
         }
-
         return $arr;
     }
 
